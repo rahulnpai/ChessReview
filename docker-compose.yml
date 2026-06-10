@@ -1,0 +1,41 @@
+# Self-host the whole stack. Everything runs locally — no cloud APIs.
+#   docker compose up --build
+#   (then pull the coach model once:  docker compose exec ollama ollama pull qwen3:8b)
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/app.db
+      - CORS_ORIGINS=http://localhost:3000
+      - OLLAMA_HOST=http://ollama:11434
+      - ENGINE_BINARY_PATH=/usr/games/stockfish
+    volumes:
+      - appdata:/data
+    depends_on:
+      - ollama
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend.Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  appdata: {}
+  ollama: {}

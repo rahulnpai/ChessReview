@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Node / Next
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+
+# Runtime data
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Engine assets / models (large)
+engine/bin/
+engine/nnue/
+
+# OS
+.DS_Store

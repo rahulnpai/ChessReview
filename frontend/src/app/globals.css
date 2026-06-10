@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 244 246 249;
+  --surface: 255 255 255;
+  --surface2: 240 243 247;
+  --border: 222 227 234;
+  --fg: 24 28 35;
+  --muted: 110 120 134;
+  --accent: 79 140 255;
+}
+
+.dark {
+  --bg: 13 17 23;
+  --surface: 22 27 34;
+  --surface2: 28 34 42;
+  --border: 42 47 58;
+  --fg: 232 236 243;
+  --muted: 154 163 178;
+  --accent: 79 140 255;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+/* Thin scrollbars that respect the theme. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 6px;
+}
