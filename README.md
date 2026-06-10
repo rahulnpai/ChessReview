@@ -1,9 +1,8 @@
 # Chess Analysis Platform
 
-An offline, production-grade chess game-review platform (à la Chess.com Game
-Review). Import a PGN, get a full engine review with move classifications,
+An offline, production-grade chess game-review platform. Import a PGN, get a full engine review with move classifications,
 accuracy/ACPL, evaluation graph, tactical-motif detection, auto-generated
-puzzles, and a **local** AI coach. **No cloud APIs — everything runs on your
+puzzles, and a **local** AI coach. **No cloud APIs, everything runs on your
 machine.**
 
 - **Backend:** FastAPI · SQLite · Stockfish (UCI/NNUE) · Ollama (Qwen3 8B)
@@ -131,7 +130,7 @@ chess/
 2. **Analyze** (auto-triggered on the review page, idempotent): a background
    worker walks every ply through a pooled Stockfish, cached by FEN.
 3. **Classify** each move deterministically (Book … Brilliant … Blunder, incl.
-   Great / Missed-win) from win-probability deltas — the engine is the source of
+   Great / Missed-win) from win-probability deltas the engine is the source of
    truth; the LLM only narrates.
 4. **Review**: accuracy/ACPL, evaluation graph, tactical motifs, auto-mined
-   puzzles, and five report types — plus on-demand local AI coaching.
+   puzzles, and five report types plus on demand local AI coaching.
